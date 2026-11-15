@@ -42,14 +42,11 @@ def get_valid_vision_models():
                     valid_models.append(name)
         
         priority_candidates = [
-            'gemini-1.5-flash-latest',
-            'gemini-1.5-flash',
-            'gemini-1.5-flash-8b',
-            'gemini-2.0-flash',
-            'gemini-2.5-flash',
             'gemini-3.8-flash',
-            'gemini-1.5-pro-latest',
-            'gemini-1.5-pro'
+            'gemini-3-flash',
+            'gemini-3.5-flash-lite',
+            'gemini-2.5-flash',
+            'gemini-2.0-flash'
         ]
         
         ordered = [m for m in priority_candidates if m in valid_models]
@@ -400,7 +397,7 @@ if uploaded_file is not None and api_ready:
 
             processed_count += 1
             progress_bar.progress(processed_count / total_selected)
-            time.sleep(10) # หน่วงเวลาตามมาตรฐานโควต้าฟรี
+            time.sleep(13) # หน่วงเวลาตามมาตรฐานโควต้าฟรี
         
         tip_box.empty() # ล้างกล่องเกร็ดความรู้เมื่อตรวจเสร็จครบทั้งหมด
         status_text.success(f"✅ ตรวจสอบเสร็จสิ้นทั้งหมด {len(st.session_state.review_results)} แผ่น!")
